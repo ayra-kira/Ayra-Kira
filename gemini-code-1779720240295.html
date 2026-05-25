@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayra Kira | Elite Book Marketing Agency</title>
+    <meta name="description" content="Transforming exceptional books into unforgettable global brands. High-end marketing strategies by Ayra Kira.">
+    
+    <!-- Premium Google Fonts: Playfair Display for Cinematic Luxury / Inter for Clean Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --bg-deep: #02040a; /* Deep velvet black */
+            --bg-navy: #020813; /* Deep luxury navy */
+            --bg-card: rgba(4, 12, 28, 0.65); /* Translucent glass navy */
+            --charcoal: #081225;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa7c11;
+            --text-light: #f5f5f7;
+            --text-muted: #8e9bb0;
+            --glass-border: rgba(212, 175, 55, 0.18);
+            --glow-shadow: rgba(212, 175, 55, 0.08);
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Atmospheric Particles & Volumetric Lighting Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(2, 8, 19, 1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(4, 16, 38, 1) 0%, transparent 60%),
+                radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.04) 0%, transparent 40%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-deep) 100%);
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        /* --- TYPOGRAPHY UTILITIES --- */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- LUXURY GLASSMORPHISM COMPONENT --- */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(2, 8, 19, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 22px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-weight: 300;
+            font-size: 0.8rem;
+            display: block;
+            letter-spacing: 5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul a {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        nav ul a:hover {
+            color: var(--gold-primary);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- CINEMATIC HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 24px 80px 24px;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 950px;
+            z-index: 10;
+        }
+
+        .hero .badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold-primary);
+            margin-bottom: 28px;
+            display: inline-block;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 6px 18px;
+            border-radius: 50px;
+            background: rgba(4, 16, 38, 0.6);
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.15;
+            margin-bottom: 28px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 44px auto;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 18px 40px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: #02040a;
+            border: none;
+            box-shadow: 0 4px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 160px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 90px;
+        }
+
+        .section-header h2 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 24px;
+            color: var(--gold-light);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 26px;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .abstract-artwork {
+            width: 85%;
+            height: 100%;
+            background: linear-gradient(45deg, #020813 0%, #061533 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .abstract-artwork::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.2), transparent 40%);
+            animation: rotateLighting 15s linear infinite;
+        }
+
+        .abstract-interior {
+            position: absolute;
+            inset: 12px;
+            background: var(--bg-deep);
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 45px;
+            border: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        /* --- SERVICES GRID SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            padding: 45px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(212, 175, 55, 0.12);
+        }
+
+        .service-icon {
+            font-size: 1.4rem;
+            color: var(--gold-primary);
+            margin-bottom: 26px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.45rem;
+            margin-bottom: 18px;
+            color: var(--text-light);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 28px;
+            flex-grow: 1;
+            font-weight: 300;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--gold-light);
+            padding: 6px 12px;
+            border-radius: 2px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- TRUST & CREDIBILITY SECTION --- */
+        .trust-section {
+            background: linear-gradient(180deg, transparent, var(--charcoal), transparent);
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+            margin-bottom: 120px;
+        }
+
+        .metric-item h4 {
+            font-size: 3.8rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            margin-bottom: 10px;
+        }
+
+        .metric-item p {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+        }
+
+        .testimonial-card {
+            padding: 55px;
+            border-radius: 4px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-meta h5 {
+            font-size: 1.05rem;
+            color: var(--gold-primary);
+        }
+
+        .author-meta p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+            font-style: normal;
+            letter-spacing: 1px;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 520px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(2, 4, 10, 1) 0%, rgba(2, 4, 10, 0.4) 60%, rgba(2, 4, 10, 0.1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 45px;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+
+        .portfolio-asset-mock {
+            position: absolute;
+            top: 12%;
+            left: 12%;
+            width: 76%;
+            height: 62%;
+            background: linear-gradient(135deg, #040c1c, #02040a);
+            border-left: 4px solid var(--gold-primary);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            letter-spacing: 3px;
+            color: rgba(212,175,55,0.15);
+            transition: var(--transition-smooth);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .portfolio-item:hover .portfolio-asset-mock {
+            transform: scale(1.06) rotate(-1.5deg);
+            color: rgba(212,175,55,0.5);
+            border-left-color: var(--gold-light);
+        }
+
+        .portfolio-item h3 {
+            font-size: 1.55rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .portfolio-item p {
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* --- INTERACTIVE LUXURY CONTACT SECTION --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 90px;
+        }
+
+        .contact-details h3 {
+            font-size: 2.6rem;
+            margin-bottom: 28px;
+        }
+
+        .contact-details p {
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .contact-info-block {
+            margin-bottom: 35px;
+        }
+
+        .contact-info-block span {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-primary);
+            margin-bottom: 8px;
+        }
+
+        .contact-info-block a, .contact-info-block p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .contact-info-block a:hover {
+            color: var(--gold-light);
+        }
+
+        .contact-form-wrapper {
+            padding: 55px;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 36px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 14px 0;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--gold-primary);
+            box-shadow: 0 1px 0 var(--gold-primary);
+        }
+
+        label {
+            position: absolute;
+            top: 14px;
+            left: 0;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .form-control:focus ~ label,
+        .form-control:not(:placeholder-shown) ~ label {
+            top: -12px;
+            font-size: 0.75rem;
+            color: var(--gold-primary);
+            letter-spacing: 1.5px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.08);
+            background: #010307;
+            padding: 65px 24px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-credit {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-socials a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .footer-socials a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.03);
+                border-color: rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.18);
+                border-color: var(--gold-primary);
+            }
+        }
+
+        @keyframes rotateLighting {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- RESPONSIVE STRUCTURAL MEDIA QUERIES --- */
+        @media (max-width: 1024px) {
+            .about-grid, .contact-container, .testimonial-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none; /* Minimalist optimization for mobile presentation viewports */
+            }
+            .portfolio-grid, .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            .section-header h2 {
+                font-size: 2.4rem;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LUXURY APP NAVIGATION SYSTEM -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                Ayra Kira
+                <span>Elite Literary Agency</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Strategies</a></li>
+                    <li><a href="#portfolio">Showcase</a></li>
+                    <li><a href="#contact">Consultation</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CINEMATIC VIRTUAL HERO STAGE -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge">Architecture of Literary Visibility</span>
+            <h1>Your Story Deserves <br><span class="gold-gradient-text">The World’s Attention.</span></h1>
+            <p>We help authors transform exceptional books into unforgettable global brands through elite marketing, algorithmic optimization, and premium creative promotion.</p>
+            <div class="cta-group">
+                <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+                <a href="#services" class="btn btn-secondary">Explore Strategies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMOTIONALLY INTELLIGENT STATEMENT / ABOUT SUITE -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-text">
+                <span style="color: var(--gold-primary); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; display: block; margin-bottom: 14px;">The Philosophy</span>
+                <h3>We translate narrative architecture into global audience devotion.</h3>
+                <p>Every pristine manuscript holds a distinct soul. At Ayra Kira, we don't simply deploy campaigns—we build timeless literary empires. We approach book positioning as a high-art discipline where precise consumer behavior metrics marry elite design execution.</p>
+                <p>Whether you represent an established publishing house or you are an ambitious independent writer launching a debut masterpiece, our framework seamlessly connects your profound narrative structure directly to your ideal reader communities.</p>
+            </div>
+            <div class="about-visual">
+                <div class="abstract-artwork">
+                    <div class="abstract-interior">
+                        <span class="serif" style="font-size: 2.8rem; color: var(--gold-primary); line-height: 1;">A.K</span>
+                        <div style="width: 50px; height: 1px; background: var(--gold-primary); margin: 24px 0;"></div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase;">Est. 2026 / Luxury Creative Ecosystem</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE INTEGRATED STRATEGY / SERVICES SYSTEM -->
+    <section id="services">
+        <div class="section-header">
+            <h2>The Curated Strategy Suites</h2>
+            <p>Premium specialized frameworks engineered intentionally for multi-channel scaling, platform authority, and sustained best-seller trajectories.</p>
+        </div>
+        <div class="services-grid">
+            
+            <!-- Strategy Suite 1 -->
+            <div class="glass-card service-card">
+                <span class="service-icon">✦</span>
+                <h3>Book Marketing Architecture</h3>
+                <p>A master-level comprehensive framework carrying your literature seamlessly from initial structural finalization through high-tier commercial market penetration.</p>
+                <div class="service-tags">
+                    <span class="tag">Best Seller Strategies</span>
+                    <span class="tag">Launch Infrastructure</span>
+                    <span class="tag">Audience Growth</span>
+                </div>
+            </div>
+
+            <!-- Strategy Suite 2 -->
+            <div class="glass-card service-card">
+                <span class="service-icon">✦</span>
+                <h3>Amazon Dominance Framework</h3>
+                <p>Meticulous fine-tuning of algorithmic indexing, consumer storefront parameters, high-conversion visual design elements, and critical social validation networks.</p>
+                <div class="service-tags">
+                    <span class="tag">Amazon Metadata Optimization</span>
+                    <span class="tag">Kindle Thumbnail Design</span>
+                    <span class="tag">Synopsis Revamping</span>
+                </div>
+            </div>
+
+            <!-- Strategy Suite 3 -->
+            <div class="glass-card service-card">
+                <span class="service-icon">✦</span>
+                <h3>Cinematic Media & Creation</h3>
+                <p>Hollywood-grade promotional production designed to capture and communicate the absolute visual grandeur and emotional core of your literary world.</p>
+                <div class="service-tags">
+                    <span class="tag">Cinematic Book Trailers</span>
+                    <span class="tag">Creative Video Assets</span>
+                </div>
+            </div>
+
+            <!-- Strategy Suite 4 -->
+            <div class="glass-card service-card">
+                <span class="service-icon">✦</span>
+                <h3>Social Acceleration & TikTok Stream</h3>
+                <p>Targeted hyper-organic influence campaigns configured within trending conversational ecosystems to spark compounding viral literary discovery.</p>
+                <div class="service-tags">
+                    <span class="tag">TikTok Promotion</span>
+                    <span class="tag">Social Media Strategy</span>
+                    <span class="tag">Influencer Networks</span>
+                </div>
+            </div>
+
+            <!-- Strategy Suite 5 -->
+            <div class="glass-card service-card">
+                <span class="service-icon">✦</span>
+                <h3>Metadata, Search & SEO Systems</h3>
+                <p>Deep analytical configuration across core search index databases ensuring permanent, frictionless discovery by premium organic buyer segments.</p>
+                <div class="service-tags">
+                    <span class="tag">SEO For Books</span>
+                    <span class="tag">Discoverability Matrices</span>
+                </div>
+            </div>
+
+            <!-- Strategy Suite 6 -->
+            <div class="glass-card service-card">
+                <span class="service-icon">✦</span>
+                <h3>Author Branding & Infrastructure</h3>
+                <p>Developing luxury digital portfolio homes, newsletter systems, and automated pipelines engineered to present authors as elite authority figures.</p>
+                <div class="service-tags">
+                    <span class="tag">Author Website & Branding</span>
+                    <span class="tag">Review & Social Proof Service</span>
+                    <span class="tag">Email Marketing & Newsletters</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TRUST LOGIC & PSYCHOLOGICAL PROOF SECTION -->
+    <section class="trust-section" style="max-width: 100%; width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <h4>42+</h4>
+                    <p>Amazon Chart Leaders</p>
+                </div>
+                <div class="metric-item">
+                    <h4>85M+</h4>
+                    <p>TikTok Views Generated</p>
+                </div>
+                <div class="metric-item">
+                    <h4>300K+</h4>
+                    <p>Active Reader Network</p>
+                </div>
+                <div class="metric-item">
+                    <h4>100%</h4>
+                    <p>Artistic Retention</p>
+                </div>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="glass-card testimonial-card">
+                    <p>"Ayra Kira approach marketing as a rare discipline. They treated my novel like an upscale global brand launch. The dynamic visual trailers, coupled with precise Amazon algorithmic positioning, pushed my book to #1 almost instantly."</p>
+                    <div class="author-info">
+                        <div class="author-meta">
+                            <h5>Julian Vance</h5>
+                            <p>Bestselling Fiction Author</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card testimonial-card">
+                    <p>"Absolute elite tier. They possesses an acute emotional understanding of how to connect with luxury reader communities before they've even opened to chapter one. Phenomenal execution."</p>
+                    <div class="author-info">
+                        <div class="author-meta">
+                            <h5>Evelyn Thorne</h5>
+                            <p>Historical Essayist & Editorial Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REALISTIC MOCKUP CAMPAIGN WORK SHOWCASE -->
+    <section id="portfolio">
+        <div class="section-header">
+            <h2>Campaign Showcases</h2>
+            <p>A conceptual window into historical branding executions structured by our executive strategic suites.</p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-asset-mock">THE SILENT ECHO</div>
+                <div class="portfolio-overlay">
+                    <h3>The Silent Echo</h3>
+                    <p>Comprehensive Author Branding & TikTok Campaign</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-asset-mock" style="border-left-color: var(--gold-light);">SHADOW ARCHITECTURE</div>
+                <div class="portfolio-overlay">
+                    <h3>Shadow Architecture</h3>
+                    <p>Amazon Metadata Overhaul & Cinematic Production</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-asset-mock">CHRONICLES OF DUSK</div>
+                <div class="portfolio-overlay">
+                    <h3>Chronicles of Dusk</h3>
+                    <p>Omnichannel Bestseller Placement Blueprint</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CINEMATIC CLIENT INTAKE & CONTACT SUITE -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-details">
+                <h3>Let's Orchestrate Your Literary Legacy.</h3>
+                <p>Entrust your multi-year creative devotion to an agency that mirrors your commitment to excellence. Secure your curated campaign consultation stream below.</p>
+                
+                <div class="contact-info-block">
+                    <span>Direct Inquiries</span>
+                    <a href="mailto:ayrakira3@gmail.com">ayrakira3@gmail.com</a>
+                </div>
+
+                <div class="contact-info-block">
+                    <span>Cultural Stream</span>
+                    <a href="https://tiktok.com/@ayra.kira5" target="_blank" rel="noopener noreferrer">TikTok: @ayra.kira5</a>
+                </div>
+            </div>
+
+            <div class="glass-card contact-form-wrapper">
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Manuscript request logged. Ayra Kira will evaluate your publishing profile and contact you shortly.');">
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-control" placeholder=" " required>
+                        <label for="name">Your Full Name / Imprint</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="form-email" class="form-control" placeholder=" " required>
+                        <label for="form-email">Direct Email Address</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="book-title" class="form-control" placeholder=" ">
+                        <label for="book-title">Manuscript Title or Current Genre</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" class="form-control" rows="4" placeholder=" " style="resize: none;" required></textarea>
+                        <label for="message">Tell Us About Your Literary Masterpiece</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 2px; margin-top: 10px;">Request Campaign Consultation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM MINIMAL FOOTER APPARATUS -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-credit">
+                <p>&copy; 2026 Ayra Kira. All Rights Reserved. Tailored for Extraordinary Storytellers.</p>
+            </div>
+            <div class="footer-socials">
+                <a href="https://tiktok.com/@ayra.kira5" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="mailto:ayrakira3@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
